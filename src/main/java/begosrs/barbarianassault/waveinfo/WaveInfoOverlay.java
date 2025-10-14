@@ -88,7 +88,15 @@ public class WaveInfoOverlay extends Overlay
 			{
 				final TimeUnits units = config.timeUnits();
 				final String waveTime = String.format(units.getFormatString(), wave.getTimeElapsed(true, units));
-				waveText.setText("Wave " + wave.getNumber() + " / " + waveTime);
+				String waveTextString = "Wave " + wave.getNumber() + " / " + waveTime;
+				if (config.showRunnerTickTimerAttacker() && role == Role.ATTACKER ||
+					config.showRunnerTickTimerDefender() && role == Role.DEFENDER ||
+					config.showRunnerTickTimerHealer() && role == Role.HEALER ||
+					config.showRunnerTickTimerCollector() && role == Role.COLLECTOR)
+				{
+					waveTextString += " (" + wave.getTimeElapsed(true, TimeUnits.TICKS) / 0.6 % 10 + ")";
+				}
+				waveText.setText(waveTextString);
 			}
 		}
 
